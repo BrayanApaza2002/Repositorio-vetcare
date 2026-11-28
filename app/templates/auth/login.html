@@ -5,67 +5,345 @@
 
 {% block content %}
 
-<div class="row justify-content-center">
-    <div class="col-md-5 col-lg-4">
+<style>
+/* CONTENEDOR PRINCIPAL */
+.vet-login {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 15px;
+    color: #574164;
+}
 
-        <div class="card shadow p-4">
-            <div class="card-body">
+.vet-login-wrapper {
+    width: 100%;
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    border-radius: 28px;
+    background: white;
+    box-shadow: 0 18px 55px rgba(70, 50, 90, .14);
+}
 
-                <h2 class="text-center mb-4">
-                    Iniciar sesión
-                </h2>
+/* PANEL INFORMATIVO */
+.vet-login-info {
+    position: relative;
+    padding: 65px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(145deg, #e8f5f2, #f4e8fa, #fff0e8);
+}
 
-                <p class="text-center text-muted">
-                    Accede al sistema VetCare
-                </p>
+.vet-login-logo {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
 
-                <form method="POST">
+.vet-login-info h1 {
+    color: #594365;
+    font-size: 2.7rem;
+    font-weight: 800;
+}
 
-                    {{ form.hidden_tag() }}
+.vet-login-info p {
+    color: #786b80;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
 
-                    <div class="mb-3">
-                        {{ form.email.label(class="form-label") }}
+.vet-login-feature {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 20px;
+    color: #594365;
+    font-weight: 600;
+}
+
+.vet-login-feature span {
+    font-size: 1.5rem;
+}
+
+/* PANEL DEL FORMULARIO */
+.vet-login-form {
+    padding: 65px 50px;
+}
+
+.vet-login-form h2 {
+    color: #594365;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.vet-login-subtitle {
+    color: #8a7e91;
+    margin-bottom: 35px;
+}
+
+.vet-login .form-label {
+    color: #594365;
+    font-weight: 650;
+}
+
+.vet-input-group {
+    position: relative;
+}
+
+.vet-input-group .form-control {
+    min-height: 53px;
+    border-radius: 13px;
+    border: 1px solid #e5dce9;
+    padding: 12px 45px 12px 15px;
+    background: #fcfafd;
+}
+
+.vet-input-group .form-control:focus {
+    border-color: #9855a6;
+    box-shadow: 0 0 0 4px rgba(152, 85, 166, .12);
+}
+
+.vet-password-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #806d89;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.vet-login-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(100deg, #9855a6, #319eaa);
+    color: white;
+    font-weight: 750;
+    font-size: 1.05rem;
+    transition: .3s;
+}
+
+.vet-login-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(120, 64, 135, .22);
+    color: white;
+}
+
+.vet-login-register {
+    text-align: center;
+    margin-top: 25px;
+    color: #817389;
+}
+
+.vet-login-register a {
+    color: #9855a6;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.vet-login-register a:hover {
+    text-decoration: underline;
+}
+
+.vet-login-divider {
+    height: 1px;
+    background: #eee7f0;
+    margin: 28px 0;
+}
+
+.vet-login-security {
+    text-align: center;
+    color: #91869a;
+    font-size: .9rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .vet-login-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .vet-login-info {
+        padding: 35px 28px;
+    }
+
+    .vet-login-info h1 {
+        font-size: 2.1rem;
+    }
+
+    .vet-login-feature {
+        margin-top: 12px;
+    }
+
+    .vet-login-form {
+        padding: 40px 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vet-login-button {
+        transition: none;
+    }
+}
+</style>
+
+<div class="vet-login">
+
+    <div class="vet-login-wrapper">
+
+        <!-- PANEL DE PRESENTACIÓN -->
+        <section class="vet-login-info">
+
+            <div class="vet-login-logo">🐾</div>
+
+            <h1>Bienvenido a VetCare</h1>
+
+            <p>
+                Tu espacio de gestión veterinaria.
+                Accede a la plataforma y administra de manera
+                organizada la información de clientes y mascotas.
+            </p>
+
+            <div class="vet-login-feature">
+                <span>🛡️</span>
+                Información organizada y centralizada
+            </div>
+
+            <div class="vet-login-feature">
+                <span>📅</span>
+                Control y seguimiento de citas
+            </div>
+
+            <div class="vet-login-feature">
+                <span>🐶</span>
+                Historiales y vacunas de mascotas
+            </div>
+
+        </section>
+
+        <!-- FORMULARIO -->
+        <section class="vet-login-form">
+
+            <h2>Iniciar sesión</h2>
+
+            <p class="vet-login-subtitle">
+                Ingresa tus credenciales para continuar.
+            </p>
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <div class="mb-4">
+
+                    {{ form.email.label(class="form-label") }}
+
+                    <div class="vet-input-group">
+
                         {{ form.email(
                             class="form-control",
-                            placeholder="usuario@correo.com"
+                            placeholder="usuario@vetcore.com",
+                            autocomplete="username"
                         ) }}
 
-                        {% for error in form.email.errors %}
-                            <div class="text-danger small">
-                                {{ error }}
-                            </div>
-                        {% endfor %}
+                        <span class="vet-password-toggle"
+                              style="pointer-events:none;">✉</span>
+
                     </div>
 
-                    <div class="mb-3">
-                        {{ form.password.label(class="form-label") }}
+                    {% for error in form.email.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <div class="mb-4">
+
+                    {{ form.password.label(class="form-label") }}
+
+                    <div class="vet-input-group">
+
                         {{ form.password(
                             class="form-control",
-                            placeholder="Ingresa tu contraseña"
+                            placeholder="Ingresa tu contraseña",
+                            autocomplete="current-password",
+                            id="vetPassword"
                         ) }}
 
-                        {% for error in form.password.errors %}
-                            <div class="text-danger small">
-                                {{ error }}
-                            </div>
-                        {% endfor %}
+                        <button
+                            type="button"
+                            class="vet-password-toggle"
+                            id="togglePassword"
+                            aria-label="Mostrar contraseña"
+                            aria-pressed="false">
+                            👁
+                        </button>
+
                     </div>
 
-                    {{ form.submit(class="btn btn-primary w-100") }}
+                    {% for error in form.password.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
 
-                </form>
+                </div>
 
-                <p class="text-center mt-3 mb-0">
-                    ¿No tienes una cuenta?
-                    <a href="{{ url_for('auth.register') }}">
-                        Regístrate aquí
-                    </a>
-                </p>
+                <div class="d-grid mt-4">
+                    {{ form.submit(
+                        class="vet-login-button",
+                        value="Ingresar a VetCare"
+                    ) }}
+                </div>
 
+            </form>
+
+            <div class="vet-login-divider"></div>
+
+            <div class="vet-login-register">
+                ¿No tienes una cuenta?
+                <a href="{{ url_for('auth.register') }}">
+                    Regístrate aquí
+                </a>
             </div>
-        </div>
+
+            <div class="vet-login-security mt-4">
+                🔒 Acceso protegido a la plataforma VetCare
+            </div>
+
+        </section>
 
     </div>
+
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const password = document.getElementById("vetPassword");
+    const toggle = document.getElementById("togglePassword");
+
+    if (!password || !toggle) return;
+
+    toggle.addEventListener("click", function () {
+        const visible = password.type === "password";
+
+        password.type = visible ? "text" : "password";
+        toggle.textContent = visible ? "🙈" : "👁";
+        toggle.setAttribute("aria-pressed", String(visible));
+        toggle.setAttribute(
+            "aria-label",
+            visible ? "Ocultar contraseña" : "Mostrar contraseña"
+        );
+    });
+});
+</script>
 
 {% endblock %}

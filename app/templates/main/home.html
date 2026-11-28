@@ -1,67 +1,1673 @@
 
 {% extends "base.html" %}
 
-{% block title %}
-Inicio | VetCare
-{% endblock %}
+{% block title %}Inicio | VetCare{% endblock %}
 
 {% block content %}
 
-<div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
-    <div class="container-fluid py-3">
+<style>
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+========================================= */
 
-        <h1 class="display-5 fw-bold">
-            Bienvenido a VetCare
-        </h1>
+.vetcare-home {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 30px;
+    color: #51415b;
+    overflow: hidden;
+    box-sizing: border-box;
+}
 
-        <p class="col-md-8 fs-5">
-            Sistema de gestión veterinaria para administrar
-            clientes, mascotas, citas e historiales clínicos.
+.vetcare-home *,
+.vetcare-home *::before,
+.vetcare-home *::after {
+    box-sizing: border-box;
+}
+
+.vetcare-home h1,
+.vetcare-home h2,
+.vetcare-home h3,
+.vetcare-home h4 {
+    font-weight: 750;
+}
+
+.vet-section {
+    padding: 90px 0;
+    scroll-margin-top: 90px;
+}
+
+.vet-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.vet-heading span {
+    display: inline-block;
+    color: #319eaa;
+    font-weight: 750;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    font-size: 1rem;
+}
+
+.vet-heading h2 {
+    color: #574164;
+    font-size: clamp(2rem, 3vw, 3.3rem);
+    margin-bottom: 15px;
+}
+
+.vet-heading p {
+    color: #817389;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* =========================================
+   2. BANNER PRINCIPAL
+========================================= */
+
+.vet-hero {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 730px;
+    border-radius: 35px;
+    padding: 80px 70px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(
+        120deg,
+        #fff0e8,
+        #f5e6fa,
+        #e6f5f2
+    );
+    box-shadow: 0 15px 40px rgba(80, 60, 100, .12);
+}
+
+.vet-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 54%;
+}
+
+.vet-hero h1 {
+    color: #573b60;
+    font-size: clamp(2.8rem, 4.2vw, 5rem);
+    line-height: 1.15;
+}
+
+.vet-hero p {
+    color: #725c75;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    max-width: 680px;
+}
+
+.vet-hero-image {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 54%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    animation: vetFloat 4s ease-in-out infinite;
+}
+
+.vet-badge {
+    display: inline-block;
+    background: #319eaa;
+    color: white;
+    padding: 13px 24px;
+    border-radius: 35px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    font-size: 1rem;
+}
+
+.vet-btn,
+.vet-btn-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 29px;
+    border-radius: 35px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: .3s;
+}
+
+.vet-btn {
+    background: #9855a6;
+    color: white;
+}
+
+.vet-btn:hover {
+    background: #784087;
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(120, 64, 135, .2);
+}
+
+.vet-btn-light {
+    background: white;
+    color: #754b82;
+}
+
+.vet-btn-light:hover {
+    background: #f5e6fa;
+    color: #754b82;
+    transform: translateY(-4px);
+}
+
+.vet-social {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.vet-social a {
+    width: 43px;
+    height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: white;
+    color: #684b76;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.15rem;
+    box-shadow: 0 5px 15px rgba(70, 50, 90, .10);
+    transition: .3s;
+}
+
+.vet-social a:hover {
+    background: #9855a6;
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* =========================================
+   3. SERVICIOS
+========================================= */
+
+.vet-service-card {
+    height: 100%;
+    min-height: 520px;
+    overflow: hidden;
+    border-radius: 27px;
+    background: white;
+    box-shadow: 0 9px 30px rgba(70, 50, 90, .10);
+    transition: transform .35s, box-shadow .35s;
+}
+
+.vet-service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(70, 50, 90, .17);
+}
+
+.vet-service-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.vet-service-card:hover img {
+    transform: scale(1.06);
+}
+
+.vet-service-body {
+    padding: 30px;
+}
+
+.vet-service-body h3 {
+    color: #594365;
+    font-size: 1.55rem;
+    margin-bottom: 15px;
+}
+
+.vet-service-body p {
+    color: #807389;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+/* =========================================
+   4. PROMOCIONES Y CAMPAÑAS
+========================================= */
+
+.vet-promo {
+    height: 100%;
+    min-height: 460px;
+    overflow: hidden;
+    border-radius: 27px;
+    background: white;
+    box-shadow: 0 9px 28px rgba(70, 50, 90, .10);
+    transition: transform .35s, box-shadow .35s;
+}
+
+.vet-promo:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 18px 38px rgba(70, 50, 90, .17);
+}
+
+.vet-promo-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.vet-promo img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.vet-promo:hover img {
+    transform: scale(1.07);
+}
+
+.vet-promo-tag {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    padding: 8px 15px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.93);
+    color: #754b82;
+    font-weight: 750;
+    font-size: .82rem;
+}
+
+.vet-promo-content {
+    padding: 25px;
+}
+
+.vet-promo-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.vet-promo h3 {
+    color: #594365;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.vet-promo p {
+    color: #71657a;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* =========================================
+   5. SOBRE VETCARE
+========================================= */
+
+.vet-about {
+    background: linear-gradient(120deg, #edf7f3, #f5edfa);
+    border-radius: 35px;
+    padding: 55px;
+    box-shadow: 0 10px 30px rgba(80, 60, 100, .08);
+}
+
+.vet-about img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: 0 10px 28px rgba(70, 50, 90, .13);
+}
+
+.vet-about-text {
+    padding: 25px;
+}
+
+.vet-about-text span {
+    color: #319e91;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.vet-about-text h2 {
+    color: #594365;
+    font-size: clamp(2.2rem, 3vw, 3.2rem);
+}
+
+.vet-about-text p {
+    color: #75687b;
+    line-height: 1.9;
+    font-size: 1.1rem;
+}
+
+.vet-about-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.vet-about-point {
+    background: rgba(255,255,255,.7);
+    padding: 17px;
+    border-radius: 16px;
+}
+
+.vet-about-point strong {
+    display: block;
+    color: #594365;
+    margin-bottom: 7px;
+}
+
+.vet-about-point small {
+    color: #817389;
+    line-height: 1.6;
+}
+
+/* =========================================
+   6. GALERÍA
+========================================= */
+
+.vet-gallery-item {
+    position: relative;
+    overflow: hidden;
+    height: 350px;
+    border-radius: 25px;
+    box-shadow: 0 9px 25px rgba(70, 50, 90, .13);
+}
+
+.vet-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.vet-gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.vet-gallery-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 55px 22px 22px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 750;
+    background: linear-gradient(
+        transparent,
+        rgba(30, 20, 35, .85)
+    );
+}
+
+/* =========================================
+   7. BENEFICIOS
+========================================= */
+
+.vet-benefits {
+    background: linear-gradient(130deg, #edf6e9, #e9f5f4);
+    border-radius: 35px;
+    padding: 65px 45px;
+}
+
+.vet-benefit {
+    height: 100%;
+    text-align: center;
+    padding: 35px 25px;
+    border-radius: 23px;
+    background: rgba(255,255,255,.82);
+    box-shadow: 0 7px 20px rgba(70, 50, 90, .06);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.vet-benefit:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(70, 50, 90, .12);
+}
+
+.vet-benefit-icon {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 25px;
+    background: #f4eafa;
+    font-size: 2.7rem;
+}
+
+.vet-benefit h3 {
+    color: #594365;
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.vet-benefit p {
+    color: #75687b;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* =========================================
+   8. NUESTRO COMPROMISO
+========================================= */
+
+.vet-commitment {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    border-radius: 35px;
+    background: linear-gradient(120deg, #f5eafa, #e5f4f1);
+    box-shadow: 0 10px 30px rgba(80, 60, 100, .08);
+}
+
+.vet-commitment-content {
+    padding: 60px;
+}
+
+.vet-commitment-content span {
+    color: #319eaa;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.vet-commitment-content h2 {
+    color: #594365;
+    font-size: clamp(2rem, 3vw, 3.1rem);
+    margin: 18px 0;
+}
+
+.vet-commitment-content p {
+    color: #75687b;
+    font-size: 1.1rem;
+    line-height: 1.9;
+}
+
+.vet-commitment-image {
+    height: 100%;
+    min-height: 470px;
+}
+
+.vet-commitment-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 470px;
+    object-fit: cover;
+}
+
+/* =========================================
+   9. CIERRE Y ACCESO
+========================================= */
+
+.vet-contact {
+    position: relative;
+    overflow: hidden;
+    padding: 90px 35px;
+    border-radius: 35px;
+    text-align: center;
+    background: linear-gradient(120deg, #e4f3f4, #f2e8fa, #fff0e8);
+    box-shadow: 0 10px 30px rgba(80, 60, 100, .08);
+}
+
+.vet-contact-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.vet-contact h2 {
+    color: #594365;
+    font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.vet-contact p {
+    color: #786b80;
+    font-size: 1.15rem;
+    line-height: 1.9;
+    max-width: 800px;
+    margin: 20px auto 30px;
+}
+
+/* =========================================
+   10. PIE DE PÁGINA
+========================================= */
+
+.vet-footer {
+    margin-top: 75px;
+    padding: 70px 45px 25px;
+    background: #315e68;
+    color: white;
+    border-radius: 32px 32px 0 0;
+}
+
+.vet-footer h3 {
+    color: white;
+    margin-bottom: 22px;
+    font-size: 1.35rem;
+}
+
+.vet-footer p,
+.vet-footer a {
+    color: #e0eeee;
+    line-height: 1.9;
+    font-size: .98rem;
+}
+
+.vet-footer a {
+    display: inline-block;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.vet-footer a:hover {
+    color: white;
+    transform: translateX(3px);
+}
+
+.vet-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.vet-footer-links li {
+    margin-bottom: 9px;
+}
+
+.vet-footer-social {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.vet-footer-social a {
+    width: 39px;
+    height: 39px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,.13);
+    color: white;
+    font-weight: 750;
+}
+
+.vet-footer-social a:hover {
+    background: white;
+    color: #315e68;
+    transform: translateY(-3px);
+}
+
+.vet-footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.2);
+    margin-top: 40px;
+    padding-top: 22px;
+    text-align: center;
+    color: #d8e8e8;
+    font-size: .9rem;
+}
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes vetFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-14px);
+    }
+}
+
+@keyframes vetAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vet-appear {
+    animation: vetAppear .7s ease both;
+}
+
+/* =========================================
+   PANTALLAS GRANDES
+========================================= */
+
+@media (min-width: 1400px) {
+    .vetcare-home {
+        padding-left: 45px;
+        padding-right: 45px;
+    }
+
+    .vet-hero {
+        min-height: 800px;
+        padding: 95px;
+    }
+
+    .vet-service-card img {
+        height: 370px;
+    }
+
+    .vet-promo img {
+        height: 300px;
+    }
+
+    .vet-gallery-item {
+        height: 410px;
+    }
+}
+
+/* =========================================
+   TABLETS Y PANTALLAS MEDIANAS
+========================================= */
+
+@media (max-width: 992px) {
+    .vetcare-home {
+        padding: 0 18px;
+    }
+
+    .vet-section {
+        padding: 65px 0;
+    }
+
+    .vet-hero {
+        min-height: 620px;
+        padding: 45px 35px;
+    }
+
+    .vet-hero-content {
+        max-width: 58%;
+    }
+
+    .vet-hero h1 {
+        font-size: 3rem;
+    }
+
+    .vet-hero-image {
+        width: 50%;
+    }
+
+    .vet-about {
+        padding: 30px;
+    }
+
+    .vet-about img {
+        height: 430px;
+    }
+
+    .vet-about-text {
+        padding: 15px;
+    }
+
+    .vet-commitment-content {
+        padding: 35px;
+    }
+
+    .vet-gallery-item {
+        height: 300px;
+    }
+
+    .vet-footer {
+        padding: 55px 30px 25px;
+    }
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 768px) {
+    .vetcare-home {
+        padding: 0 12px;
+    }
+
+    .vet-section {
+        padding: 48px 0;
+    }
+
+    .vet-heading {
+        margin-bottom: 32px;
+    }
+
+    .vet-heading h2 {
+        font-size: 2rem;
+    }
+
+    .vet-heading p {
+        font-size: 1rem;
+    }
+
+    .vet-hero {
+        min-height: 720px;
+        padding: 32px 22px;
+        align-items: flex-start;
+        border-radius: 25px;
+    }
+
+    .vet-hero-content {
+        max-width: 100%;
+    }
+
+    .vet-hero h1 {
+        font-size: 2.45rem;
+    }
+
+    .vet-hero p {
+        font-size: 1rem;
+    }
+
+    .vet-badge {
+        font-size: .85rem;
+        padding: 10px 15px;
+    }
+
+    .vet-hero-image {
+        width: 100%;
+        height: 43%;
+        right: 0;
+        bottom: 0;
+    }
+
+    .vet-btn,
+    .vet-btn-light {
+        padding: 13px 18px;
+        font-size: .9rem;
+    }
+
+    .vet-social {
+        margin-top: 22px;
+    }
+
+    .vet-service-card {
+        min-height: auto;
+    }
+
+    .vet-service-card img {
+        height: 250px;
+    }
+
+    .vet-service-body {
+        padding: 23px;
+    }
+
+    .vet-service-body h3 {
+        font-size: 1.3rem;
+    }
+
+    .vet-promo {
+        min-height: auto;
+    }
+
+    .vet-promo img {
+        height: 220px;
+    }
+
+    .vet-promo-content {
+        padding: 22px;
+    }
+
+    .vet-about {
+        padding: 20px;
+    }
+
+    .vet-about img {
+        height: 300px;
+    }
+
+    .vet-about-text {
+        padding: 18px 5px;
+    }
+
+    .vet-about-text h2 {
+        font-size: 2.2rem;
+    }
+
+    .vet-about-text p {
+        font-size: 1rem;
+    }
+
+    .vet-about-points {
+        grid-template-columns: 1fr;
+    }
+
+    .vet-gallery-item {
+        height: 230px;
+        border-radius: 18px;
+    }
+
+    .vet-gallery-label {
+        font-size: .95rem;
+        padding: 45px 12px 14px;
+    }
+
+    .vet-benefits {
+        padding: 30px 15px;
+    }
+
+    .vet-benefit {
+        padding: 27px 18px;
+    }
+
+    .vet-commitment {
+        grid-template-columns: 1fr;
+    }
+
+    .vet-commitment-content {
+        padding: 35px 25px;
+    }
+
+    .vet-commitment-image,
+    .vet-commitment-image img {
+        min-height: 280px;
+        height: 280px;
+    }
+
+    .vet-contact {
+        padding: 55px 20px;
+    }
+
+    .vet-contact h2 {
+        font-size: 2rem;
+    }
+
+    .vet-footer {
+        padding: 42px 24px 20px;
+    }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .vet-hero-image,
+    .vet-appear {
+        animation: none;
+    }
+
+    .vet-service-card,
+    .vet-promo,
+    .vet-gallery-item img,
+    .vet-btn,
+    .vet-btn-light,
+    .vet-benefit {
+        transition: none;
+    }
+}
+</style>
+
+<div class="container-fluid vetcare-home vet-appear">
+
+    <!-- 1. BANNER PRINCIPAL -->
+
+    <section class="vet-hero mb-4">
+
+        <div class="vet-hero-content">
+
+            <span class="vet-badge">
+                🐾 Bienvenido a la Clínica Veterinaria VetCare
+            </span>
+
+            <h1>
+                ¡El amor por tus mascotas merece el mejor cuidado!
+                <span style="color:#e88aa9;">♡</span>
+            </h1>
+
+            <p class="mt-3">
+                Cuidamos de quienes llenan tu vida de alegría.
+                Conoce nuestro espacio dedicado al bienestar
+                y la salud de los animales.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mt-4">
+
+                <a href="#servicios" class="vet-btn">
+                    🐾 Nuestros servicios
+                </a>
+
+                <a href="{{ url_for('auth.login') }}" class="vet-btn-light">
+                    🔐 Iniciar sesión
+                </a>
+
+            </div>
+
+            <div class="vet-social">
+                <span class="me-1">Síguenos:</span>
+
+                <!-- Reemplazar # por las direcciones oficiales de las redes -->
+
+                <a href="#"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook"
+                   title="Facebook">f</a>
+
+                <a href="#"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="YouTube"
+                   title="YouTube">▶</a>
+
+                <a href="#"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Google"
+                   title="Google">G</a>
+            </div>
+
+        </div>
+
+        <img
+            src="{{ url_for('static', filename='img/vetcare-mascotas.png') }}"
+            alt="Ilustración de animalitos de VetCare"
+            class="vet-hero-image"
+        >
+
+    </section>
+
+    <!-- 2. SERVICIOS -->
+
+    <section id="servicios" class="vet-section">
+
+        <div class="vet-heading">
+            <span>🩺 CUIDADO Y BIENESTAR</span>
+            <h2>Nuestros servicios</h2>
+            <p>Todo lo necesario para cuidar de tus mejores amigos.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <article class="vet-service-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=1000"
+                        alt="Perro saludable"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <div class="vet-service-body">
+                        <h3>🐶 Atención veterinaria</h3>
+                        <p>
+                            Seguimiento de la salud y bienestar
+                            de las mascotas mediante atención veterinaria.
+                        </p>
+                    </div>
+
+                </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <article class="vet-service-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=1000"
+                        alt="Gato doméstico"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <div class="vet-service-body">
+                        <h3>💉 Vacunación</h3>
+                        <p>
+                            Control y registro de vacunas para
+                            mantener actualizado el cuidado preventivo.
+                        </p>
+                    </div>
+
+                </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <article class="vet-service-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=1000"
+                        alt="Perro acompañado de su cuidador"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <div class="vet-service-body">
+                        <h3>📋 Historial clínico</h3>
+                        <p>
+                            Organización de consultas, tratamientos
+                            y antecedentes de cada mascota.
+                        </p>
+                    </div>
+
+                </article>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 3. PROMOCIONES Y CAMPAÑAS -->
+
+    <section id="promociones" class="vet-section">
+
+        <div class="vet-heading">
+            <span>🎁 PREVENCIÓN Y CUIDADO</span>
+            <h2>Promociones y campañas</h2>
+            <p>
+                Descubre diferentes formas de proteger, cuidar
+                y mantener saludables a tus mascotas.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+                <article class="vet-promo">
+
+                    <div class="vet-promo-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=1000"
+                            alt="Atención veterinaria"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                        <span class="vet-promo-tag">Prevención</span>
+                    </div>
+
+                    <div class="vet-promo-content">
+                        <div class="vet-promo-icon">💉🐕</div>
+                        <h3>Campañas de vacunación</h3>
+                        <p>
+                            Mantén al día las vacunas de tus mascotas
+                            para ayudar a protegerlas de enfermedades.
+                        </p>
+                    </div>
+
+                </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <article class="vet-promo">
+
+                    <div class="vet-promo-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=1000"
+                            alt="Gato doméstico"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                        <span class="vet-promo-tag">Bienestar</span>
+                    </div>
+
+                    <div class="vet-promo-content">
+                        <div class="vet-promo-icon">🐈🧴</div>
+                        <h3>Desparasitación</h3>
+                        <p>
+                            La prevención y el control de parásitos
+                            son fundamentales para el bienestar animal.
+                        </p>
+                    </div>
+
+                </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <article class="vet-promo">
+
+                    <div class="vet-promo-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=1000"
+                            alt="Perro saludable"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                        <span class="vet-promo-tag">Salud</span>
+                    </div>
+
+                    <div class="vet-promo-content">
+                        <div class="vet-promo-icon">❤️🐾</div>
+                        <h3>Cuidado preventivo</h3>
+                        <p>
+                            Las revisiones periódicas ayudan a detectar
+                            posibles problemas de salud a tiempo.
+                        </p>
+                    </div>
+
+                </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <article class="vet-promo">
+
+                    <div class="vet-promo-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=1000"
+                            alt="Perro durante su cuidado"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                        <span class="vet-promo-tag">Higiene</span>
+                    </div>
+
+                    <div class="vet-promo-content">
+                        <div class="vet-promo-icon">🛁🐶</div>
+                        <h3>Higiene y cuidado</h3>
+                        <p>
+                            La limpieza y el cuidado regular contribuyen
+                            a mantener a las mascotas saludables.
+                        </p>
+                    </div>
+
+                </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <article class="vet-promo">
+
+                    <div class="vet-promo-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=1000"
+                            alt="Perro acompañado"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                        <span class="vet-promo-tag">Seguimiento</span>
+                    </div>
+
+                    <div class="vet-promo-content">
+                        <div class="vet-promo-icon">🩺🐕</div>
+                        <h3>Control de salud</h3>
+                        <p>
+                            Vigila el estado de salud de tus compañeros
+                            con controles y seguimiento veterinario.
+                        </p>
+                    </div>
+
+                </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <article class="vet-promo">
+
+                    <div class="vet-promo-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1000"
+                            alt="Mascotas acompañadas"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                        <span class="vet-promo-tag">Responsabilidad</span>
+                    </div>
+
+                    <div class="vet-promo-content">
+                        <div class="vet-promo-icon">🐾❤️</div>
+                        <h3>Tenencia responsable</h3>
+                        <p>
+                            Promovemos el respeto, la protección y
+                            el cuidado responsable de los animales.
+                        </p>
+                    </div>
+
+                </article>
+            </div>
+
+        </div>
+
+        <p class="text-center text-muted mt-4">
+            <small>
+                Información orientativa sobre prevención y cuidado animal.
+                Las campañas y promociones vigentes deberán confirmarse con la clínica.
+            </small>
         </p>
 
-        <hr>
+    </section>
 
-        <p class="text-muted">
-            Administra tu centro veterinario de manera sencilla y organizada.
-        </p>
+    <!-- 4. SOBRE VETCARE: MISIÓN Y VISIÓN -->
 
-    </div>
-</div>
+    <section id="nosotros" class="vet-section">
 
-<div class="row g-4">
+        <div class="vet-about">
 
-    <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h5 class="card-title">Clientes</h5>
-                <p class="card-text">
-                    Registra y administra la información de los propietarios.
+            <div class="row align-items-center g-4">
+
+                <div class="col-lg-6">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=1200"
+                        alt="Atención veterinaria a una mascota"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <div class="vet-about-text">
+
+                        <span>💚 CONÓCENOS</span>
+
+                        <h2 class="mt-2">Sobre VetCare</h2>
+
+                        <p>
+                            VetCare es un sistema de gestión veterinaria
+                            desarrollado para facilitar la organización
+                            de la información de clientes, mascotas,
+                            citas, historiales clínicos y vacunas.
+                        </p>
+
+                        <p>
+                            Su propósito es contribuir a una administración
+                            más ordenada, sencilla y eficiente de los
+                            procesos de una clínica veterinaria.
+                        </p>
+
+                        <div class="vet-about-points">
+
+                            <div class="vet-about-point">
+                                <strong>🎯 Nuestra misión</strong>
+                                <small>
+                                    Facilitar la gestión veterinaria mediante
+                                    herramientas digitales que permitan
+                                    organizar la información y optimizar
+                                    las tareas administrativas.
+                                </small>
+                            </div>
+
+                            <div class="vet-about-point">
+                                <strong>🌟 Nuestra visión</strong>
+                                <small>
+                                    Ser una herramienta de apoyo para una
+                                    gestión veterinaria más organizada,
+                                    eficiente y orientada al bienestar animal.
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <a href="{{ url_for('auth.login') }}" class="vet-btn">
+                            Acceder al sistema →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 5. GALERÍA -->
+
+    <section id="galeria" class="vet-section">
+
+        <div class="vet-heading">
+            <span>📸 NUESTROS AMIGOS</span>
+            <h2>Un mundo lleno de patitas</h2>
+            <p>Los animales hacen que cada día sea especial.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-6 col-md-4">
+                <div class="vet-gallery-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=900"
+                        alt="Perro"
+                        loading="lazy"
+                    >
+                    <div class="vet-gallery-label">🐶 Perros</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <div class="vet-gallery-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=900"
+                        alt="Gato"
+                        loading="lazy"
+                    >
+                    <div class="vet-gallery-label">🐱 Gatos</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <div class="vet-gallery-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=900"
+                        alt="Conejo"
+                        loading="lazy"
+                    >
+                    <div class="vet-gallery-label">🐰 Conejos</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <div class="vet-gallery-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=900"
+                        alt="Ave de colores"
+                        loading="lazy"
+                    >
+                    <div class="vet-gallery-label">🦜 Aves</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <div class="vet-gallery-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=900"
+                        alt="Hámster"
+                        loading="lazy"
+                    >
+                    <div class="vet-gallery-label">🐹 Pequeños animales</div>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-4">
+                <div class="vet-gallery-item">
+                    <img
+                        src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=900"
+                        alt="Mascotas juntas"
+                        loading="lazy"
+                    >
+                    <div class="vet-gallery-label">❤️ Otros amigos</div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 6. SEIS BENEFICIOS DE VETCARE -->
+
+    <section id="beneficios" class="vet-section">
+
+        <div class="vet-benefits">
+
+            <div class="vet-heading mb-4">
+                <span>✨ VENTAJAS DE NUESTRA PLATAFORMA</span>
+                <h2>¿Por qué utilizar VetCare?</h2>
+                <p>
+                    Una plataforma pensada para facilitar la gestión
+                    y organización de la información veterinaria.
                 </p>
             </div>
-        </div>
-    </div>
 
-    <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h5 class="card-title">Mascotas</h5>
-                <p class="card-text">
-                    Gestiona los datos y la información de las mascotas.
-                </p>
-            </div>
-        </div>
-    </div>
+            <div class="row g-4">
 
-    <div class="col-md-4">
-        <div class="card shadow-sm h-100">
-            <div class="card-body">
-                <h5 class="card-title">Citas</h5>
-                <p class="card-text">
-                    Organiza las consultas y las citas veterinarias.
-                </p>
+                <div class="col-lg-4 col-md-6">
+                    <article class="vet-benefit">
+                        <div class="vet-benefit-icon">🛡️</div>
+                        <h3>Información organizada</h3>
+                        <p>
+                            Datos centralizados y fáciles de consultar
+                            desde la plataforma.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <article class="vet-benefit">
+                        <div class="vet-benefit-icon">📅</div>
+                        <h3>Control de citas</h3>
+                        <p>
+                            Organización y seguimiento de las consultas
+                            veterinarias.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <article class="vet-benefit">
+                        <div class="vet-benefit-icon">🐾</div>
+                        <h3>Seguimiento de mascotas</h3>
+                        <p>
+                            Registro de historiales clínicos,
+                            vacunas y tratamientos.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <article class="vet-benefit">
+                        <div class="vet-benefit-icon">👥</div>
+                        <h3>Gestión de clientes</h3>
+                        <p>
+                            Administración de los datos de propietarios
+                            y su información de contacto.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <article class="vet-benefit">
+                        <div class="vet-benefit-icon">💳</div>
+                        <h3>Control de pagos</h3>
+                        <p>
+                            Registro y consulta de los pagos
+                            realizados y pendientes.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <article class="vet-benefit">
+                        <div class="vet-benefit-icon">📊</div>
+                        <h3>Información y reportes</h3>
+                        <p>
+                            Consulta de datos que facilitan el seguimiento
+                            de las actividades de la clínica.
+                        </p>
+                    </article>
+                </div>
+
             </div>
+
         </div>
-    </div>
+
+    </section>
+
+    <!-- 7. NUESTRO COMPROMISO -->
+
+    <section id="compromiso" class="vet-section">
+
+        <div class="vet-commitment">
+
+            <div class="vet-commitment-content">
+
+                <span>💚 NUESTRO COMPROMISO</span>
+
+                <h2>
+                    Tecnología al servicio del bienestar animal
+                </h2>
+
+                <p>
+                    En VetCare creemos que una buena organización
+                    contribuye a una mejor gestión veterinaria.
+                    Por eso, buscamos facilitar el trabajo diario
+                    mediante herramientas que permiten administrar
+                    información de manera clara y ordenada.
+                </p>
+
+                <p>
+                    Cada mascota merece atención y cuidado.
+                    Nuestra plataforma busca apoyar a quienes
+                    trabajan por su bienestar.
+                </p>
+
+                <a href="{{ url_for('auth.login') }}" class="vet-btn">
+                    Conoce VetCare →
+                </a>
+
+            </div>
+
+            <div class="vet-commitment-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=1200"
+                    alt="Perro acompañado de su cuidador"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 8. CIERRE Y ACCESO -->
+
+    <section id="contacto" class="vet-section">
+
+        <div class="vet-contact">
+
+            <div class="vet-contact-icon">🐶🐱🐾</div>
+
+            <h2>
+                ¡El cuidado de nuestras mascotas comienza aquí!
+            </h2>
+
+            <p>
+                Gracias por visitar VetCare. Trabajamos para facilitar
+                la gestión veterinaria y contribuir a una administración
+                más organizada, siempre pensando en el bienestar
+                de nuestros amigos animales.
+            </p>
+
+            <a href="{{ url_for('auth.login') }}" class="vet-btn">
+                🔐 Ingresar a VetCare
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- 9. PIE DE PÁGINA -->
+
+    <footer class="vet-footer">
+
+        <div class="row g-5">
+
+            <!-- COLUMNA 1 -->
+            <div class="col-lg-3 col-md-6">
+
+                <h3>🐾 VetCare</h3>
+
+                <p>
+                    Sistema de gestión de clínica veterinaria.
+                    Organización, tecnología y cuidado para
+                    nuestros amigos animales.
+                </p>
+
+                <div class="vet-footer-social">
+
+                    <!-- Reemplazar # por enlaces oficiales -->
+
+                    <a href="#"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook">f</a>
+
+                    <a href="#"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="YouTube">▶</a>
+
+                    <a href="#"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Google">G</a>
+
+                </div>
+
+            </div>
+
+            <!-- COLUMNA 2 -->
+            <div class="col-lg-3 col-md-6">
+
+                <h3>Enlaces rápidos</h3>
+
+                <ul class="vet-footer-links">
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#promociones">Promociones</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#compromiso">Nuestro compromiso</a></li>
+                </ul>
+
+            </div>
+
+            <!-- COLUMNA 3 -->
+            <div class="col-lg-3 col-md-6">
+
+                <h3>Gestión veterinaria</h3>
+
+                <ul class="vet-footer-links">
+                    <li>Clientes</li>
+                    <li>Mascotas</li>
+                    <li>Veterinarios</li>
+                    <li>Citas</li>
+                    <li>Historiales clínicos</li>
+                    <li>Vacunas</li>
+                    <li>Pagos</li>
+                </ul>
+
+            </div>
+
+            <!-- COLUMNA 4 -->
+            <div class="col-lg-3 col-md-6">
+
+                <h3>Acceso a VetCare</h3>
+
+                <p>
+                    Ingresa a la plataforma para administrar
+                    la información de la clínica veterinaria.
+                </p>
+
+                <a href="{{ url_for('auth.login') }}" class="vet-btn-light">
+                    Iniciar sesión →
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="vet-footer-bottom">
+
+            <p class="mb-0">
+                Sistema de gestión de clínica veterinaria.
+                Desarrollado para contribuir a la organización
+                y al bienestar animal. 🐾
+            </p>
+
+        </div>
+
+    </footer>
 
 </div>
 

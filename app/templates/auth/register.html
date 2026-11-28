@@ -4,75 +4,439 @@
 {% block title %}Crear cuenta | VetCare{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-        <div class="card shadow p-4">
-            <div class="card-body">
 
-                <h2 class="text-center mb-3">Crear una cuenta</h2>
+<style>
+.vet-register {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 15px;
+    color: #574164;
+}
 
-                <p class="text-center text-muted">
-                    Regístrate para crear tu usuario en VetCare
-                </p>
+.vet-register-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    overflow: hidden;
+    border-radius: 28px;
+    background: white;
+    box-shadow: 0 18px 55px rgba(70, 50, 90, .14);
+}
 
-                <form method="POST">
-                    {{ form.hidden_tag() }}
+/* PANEL INFORMATIVO */
+.vet-register-info {
+    padding: 55px 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(145deg, #e8f5f2, #f4e8fa, #fff0e8);
+}
 
+.vet-register-logo {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.vet-register-info h1 {
+    color: #594365;
+    font-size: 2.6rem;
+    font-weight: 800;
+}
+
+.vet-register-info p {
+    color: #786b80;
+    font-size: 1.08rem;
+    line-height: 1.8;
+}
+
+.vet-register-feature {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 18px;
+    color: #594365;
+    font-weight: 600;
+}
+
+.vet-register-feature span {
+    font-size: 1.5rem;
+}
+
+/* FORMULARIO */
+.vet-register-form {
+    padding: 50px 48px;
+}
+
+.vet-register-form h2 {
+    color: #594365;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.vet-register-subtitle {
+    color: #8a7e91;
+    margin-bottom: 28px;
+}
+
+.vet-register .form-label {
+    color: #594365;
+    font-weight: 650;
+}
+
+.vet-register .form-control {
+    min-height: 49px;
+    border-radius: 12px;
+    border: 1px solid #e5dce9;
+    background: #fcfafd;
+    padding: 11px 14px;
+}
+
+.vet-register .form-control:focus {
+    border-color: #9855a6;
+    box-shadow: 0 0 0 4px rgba(152, 85, 166, .12);
+}
+
+.vet-register .form-control.is-invalid {
+    border-color: #dc3545;
+}
+
+.vet-password-wrap {
+    position: relative;
+}
+
+.vet-password-wrap .form-control {
+    padding-right: 48px;
+}
+
+.vet-password-toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #806d89;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.vet-register-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(100deg, #9855a6, #319eaa);
+    color: white;
+    font-weight: 750;
+    font-size: 1.05rem;
+    transition: .3s;
+}
+
+.vet-register-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(120, 64, 135, .22);
+    color: white;
+}
+
+.vet-register-divider {
+    height: 1px;
+    background: #eee7f0;
+    margin: 25px 0;
+}
+
+.vet-register-login {
+    text-align: center;
+    color: #817389;
+}
+
+.vet-register-login a {
+    color: #9855a6;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.vet-register-login a:hover {
+    text-decoration: underline;
+}
+
+.vet-register-note {
+    text-align: center;
+    color: #91869a;
+    font-size: .88rem;
+}
+
+/* DISTRIBUCIÓN DE CAMPOS */
+.vet-register-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+}
+
+.vet-register-field-full {
+    grid-column: 1 / -1;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .vet-register-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .vet-register-info {
+        padding: 35px 28px;
+    }
+
+    .vet-register-info h1 {
+        font-size: 2.1rem;
+    }
+
+    .vet-register-form {
+        padding: 38px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .vet-register-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .vet-register-field-full {
+        grid-column: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vet-register-button {
+        transition: none;
+    }
+}
+</style>
+
+<div class="vet-register">
+
+    <div class="vet-register-wrapper">
+
+        <!-- PANEL INFORMATIVO -->
+        <section class="vet-register-info">
+
+            <div class="vet-register-logo">🐾</div>
+
+            <h1>Únete a VetCare</h1>
+
+            <p>
+                Crea tu cuenta y forma parte de una plataforma
+                diseñada para facilitar la gestión y organización
+                de la información veterinaria.
+            </p>
+
+            <div class="vet-register-feature">
+                <span>👤</span>
+                Registro de usuarios
+            </div>
+
+            <div class="vet-register-feature">
+                <span>🐶</span>
+                Gestión de información de mascotas
+            </div>
+
+            <div class="vet-register-feature">
+                <span>📋</span>
+                Organización de datos veterinarios
+            </div>
+
+        </section>
+
+        <!-- FORMULARIO DE REGISTRO -->
+        <section class="vet-register-form">
+
+            <h2>Crear una cuenta</h2>
+
+            <p class="vet-register-subtitle">
+                Completa los siguientes datos para registrarte.
+            </p>
+
+            <form method="POST">
+
+                {{ form.hidden_tag() }}
+
+                <div class="vet-register-fields">
+
+                    <!-- NOMBRE -->
                     <div class="mb-3">
                         {{ form.nombre.label(class="form-label") }}
-                        {{ form.nombre(class="form-control", placeholder="Ingresa tu nombre") }}
+
+                        {{ form.nombre(
+                            class="form-control",
+                            placeholder="Ingresa tu nombre",
+                            autocomplete="given-name"
+                        ) }}
 
                         {% for error in form.nombre.errors %}
-                            <div class="text-danger small">{{ error }}</div>
+                            <div class="text-danger small mt-1">
+                                {{ error }}
+                            </div>
                         {% endfor %}
                     </div>
 
+                    <!-- APELLIDO -->
                     <div class="mb-3">
                         {{ form.apellido.label(class="form-label") }}
-                        {{ form.apellido(class="form-control", placeholder="Ingresa tu apellido") }}
+
+                        {{ form.apellido(
+                            class="form-control",
+                            placeholder="Ingresa tu apellido",
+                            autocomplete="family-name"
+                        ) }}
 
                         {% for error in form.apellido.errors %}
-                            <div class="text-danger small">{{ error }}</div>
+                            <div class="text-danger small mt-1">
+                                {{ error }}
+                            </div>
                         {% endfor %}
                     </div>
 
-                    <div class="mb-3">
+                    <!-- CORREO -->
+                    <div class="mb-3 vet-register-field-full">
                         {{ form.email.label(class="form-label") }}
-                        {{ form.email(class="form-control", placeholder="usuario@correo.com") }}
+
+                        {{ form.email(
+                            class="form-control",
+                            placeholder="usuario@vetcore.com",
+                            autocomplete="email"
+                        ) }}
 
                         {% for error in form.email.errors %}
-                            <div class="text-danger small">{{ error }}</div>
+                            <div class="text-danger small mt-1">
+                                {{ error }}
+                            </div>
                         {% endfor %}
                     </div>
 
+                    <!-- CONTRASEÑA -->
                     <div class="mb-3">
                         {{ form.password.label(class="form-label") }}
-                        {{ form.password(class="form-control", placeholder="Mínimo 8 caracteres") }}
+
+                        <div class="vet-password-wrap">
+                            {{ form.password(
+                                class="form-control",
+                                placeholder="Mínimo 8 caracteres",
+                                autocomplete="new-password",
+                                id="registerPassword"
+                            ) }}
+
+                            <button
+                                type="button"
+                                class="vet-password-toggle"
+                                data-password="registerPassword"
+                                aria-label="Mostrar contraseña"
+                                aria-pressed="false">
+                                👁
+                            </button>
+                        </div>
+
+                        <small class="text-muted">
+                            Utiliza una contraseña segura.
+                        </small>
 
                         {% for error in form.password.errors %}
-                            <div class="text-danger small">{{ error }}</div>
+                            <div class="text-danger small mt-1">
+                                {{ error }}
+                            </div>
                         {% endfor %}
                     </div>
 
+                    <!-- CONFIRMAR CONTRASEÑA -->
                     <div class="mb-3">
                         {{ form.confirm_password.label(class="form-label") }}
-                        {{ form.confirm_password(class="form-control", placeholder="Repite tu contraseña") }}
+
+                        <div class="vet-password-wrap">
+                            {{ form.confirm_password(
+                                class="form-control",
+                                placeholder="Repite tu contraseña",
+                                autocomplete="new-password",
+                                id="confirmPassword"
+                            ) }}
+
+                            <button
+                                type="button"
+                                class="vet-password-toggle"
+                                data-password="confirmPassword"
+                                aria-label="Mostrar contraseña"
+                                aria-pressed="false">
+                                👁
+                            </button>
+                        </div>
 
                         {% for error in form.confirm_password.errors %}
-                            <div class="text-danger small">{{ error }}</div>
+                            <div class="text-danger small mt-1">
+                                {{ error }}
+                            </div>
                         {% endfor %}
                     </div>
 
-                    {{ form.submit(class="btn btn-primary w-100") }}
-                </form>
+                </div>
 
-                <p class="text-center mt-3 mb-0">
-                    ¿Ya tienes una cuenta?
-                    <a href="{{ url_for('auth.login') }}">Inicia sesión</a>
-                </p>
+                <div class="mt-3">
+                    {{ form.submit(
+                        class="vet-register-button",
+                        value="Crear mi cuenta"
+                    ) }}
+                </div>
 
+            </form>
+
+            <div class="vet-register-divider"></div>
+
+            <div class="vet-register-login">
+                ¿Ya tienes una cuenta?
+                <a href="{{ url_for('auth.login') }}">
+                    Inicia sesión
+                </a>
             </div>
-        </div>
+
+            <div class="vet-register-note mt-4">
+                🔒 Tus datos se procesan mediante el sistema VetCare.
+            </div>
+
+        </section>
+
     </div>
+
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".vet-password-toggle").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const input = document.getElementById(
+                button.dataset.password
+            );
+
+            if (!input) return;
+
+            const visible = input.type === "password";
+
+            input.type = visible ? "text" : "password";
+            button.textContent = visible ? "🙈" : "👁";
+
+            button.setAttribute("aria-pressed", String(visible));
+
+            button.setAttribute(
+                "aria-label",
+                visible ? "Ocultar contraseña" : "Mostrar contraseña"
+            );
+
+        });
+
+    });
+
+});
+</script>
+
 {% endblock %}
