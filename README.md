@@ -85,6 +85,9 @@ VETCARE/
 │   │   └── veterinario.py
 │   │
 │   ├── static/
+│   │   ├── img/
+│   │       ├── vetcare-mascotas.png
+│   │       └── logo-vetcare.png
 │   │   ├── css/
 │   │   │   └── styles.css
 │   │   └── js/
