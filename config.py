@@ -7,11 +7,14 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-# Ruta absoluta del proyecto
 BASE_DIR = Path(__file__).resolve().parent
 
-# Ruta fija de la base de datos principal
-DATABASE_PATH = BASE_DIR / "instance" / "vetcare.db"
+# Crear la carpeta instance si todavía no existe.
+INSTANCE_DIR = BASE_DIR / "instance"
+INSTANCE_DIR.mkdir(parents=True, exist_ok=True)
+
+# Ruta de la base de datos local.
+DATABASE_PATH = INSTANCE_DIR / "vetcare.db"
 
 
 class Config:
