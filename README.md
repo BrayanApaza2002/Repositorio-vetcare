@@ -288,6 +288,8 @@ La base de datos SQLite local no se publica ni se transfiere automáticamente al
 ## 👨‍💻 Autor
 
 **Brayan Apaza Alcon**
+**Jose Apaza Choque**
+**Fabiola Ingrid Mollinedo García**
 
 - Carrera: Ingeniería de Sistemas.
 - Universidad: Universidad Pública de El Alto (UPEA).
