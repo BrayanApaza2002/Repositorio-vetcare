@@ -196,6 +196,11 @@ Ejecutar las migraciones:
 
 ```powershell
 flask --app run.py db upgrade
+
+flask --app run.py db current
+
+flask --app run.py db heads
+
 ```
 
 ### 8. Crear la cuenta inicial de administrador
@@ -204,6 +209,13 @@ Ejecutar:
 
 ```powershell
 python -m app.utils.seed
+
+esto esa para ingresar como administrador
+nombre:
+apellido:
+correo:
+constraseña:
+repetir contraseña:
 ```
 
 El programa solicitará los datos necesarios para registrar la cuenta administrativa.
