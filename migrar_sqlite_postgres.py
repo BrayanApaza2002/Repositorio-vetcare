@@ -1,5 +1,6 @@
 
 from pathlib import Path
+from urllib.parse import quote
 
 from sqlalchemy import (
     MetaData,
@@ -36,125 +37,147 @@ def migrar():
             f"No se encontró la base SQLite: {SQLITE_PATH}"
         )
 
-    origen = create_engine(
-        URL.create("sqlite", database=str(SQLITE_PATH))
+    # Abrir SQLite en modo de solo lectura.
+    sqlite_url = (
+        f"sqlite:///file:{quote(str(SQLITE_PATH).replace(chr(92), '/'))}"
+        "?mode=ro&uri=true"
     )
 
-    with app.app_context():
-        destino = db.engine
+    origen = create_engine(sqlite_url)
 
-        metadata_origen = MetaData()
-        metadata_destino = MetaData()
-
-        metadata_origen.reflect(bind=origen)
-        metadata_destino.reflect(bind=destino)
-
-        print("\n=== INICIANDO TRANSFERENCIA ===")
-
-        # Comprobar que existen todas las tablas.
-        for nombre in TABLAS:
-            if nombre not in metadata_origen.tables:
-                raise RuntimeError(
-                    f"No existe la tabla {nombre} en SQLite."
-                )
-
-            if nombre not in metadata_destino.tables:
-                raise RuntimeError(
-                    f"No existe la tabla {nombre} en PostgreSQL."
-                )
-
-        resultados = {}
-
-        # La transacción garantiza que, ante un error,
-        # no quede una transferencia incompleta.
+    try:
         with origen.connect() as conexion_origen:
-            with destino.begin() as conexion_destino:
+            with app.app_context():
+                destino = db.engine
 
+                conexion_destino = destino.connect()
+                try:
+                    base_actual = conexion_destino.execute(
+                        text("SELECT current_database()")
+                    ).scalar_one()
+
+                    if base_actual != "vetcare":
+                        raise RuntimeError(
+                            "Base de datos incorrecta. "
+                            f"Se esperaba vetcare y se encontró {base_actual}."
+                        )
+                finally:
+                    conexion_destino.close()
+
+                metadata_origen = MetaData()
+                metadata_destino = MetaData()
+
+                metadata_origen.reflect(bind=origen)
+                metadata_destino.reflect(bind=destino)
+
+                print("\n=== INICIANDO TRANSFERENCIA ===")
+
+                # Comprobar que existan todas las tablas.
                 for nombre in TABLAS:
-                    tabla_origen = Table(
-                        nombre,
-                        metadata_origen,
-                        autoload_with=origen,
-                    )
-
-                    tabla_destino = Table(
-                        nombre,
-                        metadata_destino,
-                        autoload_with=destino,
-                    )
-
-                    columnas_origen = [
-                        columna.name
-                        for columna in tabla_origen.columns
-                    ]
-
-                    columnas_destino = [
-                        columna.name
-                        for columna in tabla_destino.columns
-                    ]
-
-                    if columnas_origen != columnas_destino:
+                    if nombre not in metadata_origen.tables:
                         raise RuntimeError(
-                            f"Las columnas de {nombre} no coinciden."
+                            f"No existe la tabla {nombre} en SQLite."
                         )
 
-                    # No sobrescribir registros existentes.
-                    cantidad_destino = conexion_destino.execute(
-                        select(tabla_destino).limit(1)
-                    ).first()
-
-                    if cantidad_destino is not None:
+                    if nombre not in metadata_destino.tables:
                         raise RuntimeError(
-                            f"La tabla {nombre} no está vacía. "
-                            "Se canceló la transferencia."
+                            f"No existe la tabla {nombre} en PostgreSQL."
                         )
 
-                    registros = [
-                        dict(fila)
-                        for fila in conexion_origen.execute(
-                            select(tabla_origen)
-                        ).mappings()
-                    ]
+                resultados = {}
 
-                    if registros:
+                # Toda la transferencia utiliza una transacción.
+                with destino.begin() as conexion_destino:
+
+                    # Comprobar primero que todas las tablas estén vacías.
+                    for nombre in TABLAS:
+                        tabla = metadata_destino.tables[nombre]
+
+                        existe = conexion_destino.execute(
+                            select(tabla).limit(1)
+                        ).first()
+
+                        if existe is not None:
+                            raise RuntimeError(
+                                f"La tabla {nombre} no está vacía. "
+                                "Se canceló la transferencia."
+                            )
+
+                    # Copiar los registros.
+                    for nombre in TABLAS:
+                        tabla_origen = metadata_origen.tables[nombre]
+                        tabla_destino = metadata_destino.tables[nombre]
+
+                        columnas_origen = [
+                            columna.name
+                            for columna in tabla_origen.columns
+                        ]
+
+                        columnas_destino = [
+                            columna.name
+                            for columna in tabla_destino.columns
+                        ]
+
+                        if columnas_origen != columnas_destino:
+                            raise RuntimeError(
+                                f"Las columnas de {nombre} no coinciden."
+                            )
+
+                        registros = [
+                            dict(fila)
+                            for fila in conexion_origen.execute(
+                                select(tabla_origen)
+                            ).mappings()
+                        ]
+
+                        if registros:
+                            conexion_destino.execute(
+                                tabla_destino.insert(),
+                                registros,
+                            )
+
+                        resultados[nombre] = len(registros)
+
+                        print(
+                            f"{nombre}: {len(registros)} registros copiados"
+                        )
+
+                    # Ajustar secuencias seriales de PostgreSQL.
+                    for nombre in TABLAS:
+                        tabla = metadata_destino.tables[nombre]
+
+                        if "id" not in tabla.columns:
+                            continue
+
+                        consulta = text(
+                            """
+                            SELECT setval(
+                                pg_get_serial_sequence(
+                                    :nombre_tabla, 'id'
+                                ),
+                                COALESCE(MAX(id), 1),
+                                MAX(id) IS NOT NULL
+                            )
+                            FROM public."%s"
+                            """ % nombre
+                        )
+
                         conexion_destino.execute(
-                            tabla_destino.insert(),
-                            registros,
+                            consulta,
+                            {"nombre_tabla": f"public.{nombre}"},
                         )
 
-                    resultados[nombre] = len(registros)
+                print("\n=== TRANSFERENCIA COMPLETADA ===")
+                print(
+                    "Total de registros:",
+                    sum(resultados.values())
+                )
 
-                    print(
-                        f"{nombre}: {len(registros)} registros copiados"
-                    )
+                for nombre, cantidad in resultados.items():
+                    print(f"{nombre}: {cantidad}")
 
-                # Ajustar secuencias de identificadores.
-                for nombre in TABLAS:
-                    consulta = text(
-                        f"""
-                        SELECT setval(
-                            pg_get_serial_sequence(
-                                :nombre_tabla, 'id'
-                            ),
-                            COALESCE(MAX(id), 1),
-                            MAX(id) IS NOT NULL
-                        )
-                        FROM public."{nombre}"
-                        """
-                    )
-
-                    conexion_destino.execute(
-                        consulta,
-                        {"nombre_tabla": f"public.{nombre}"},
-                    )
-
-        print("\n=== TRANSFERENCIA COMPLETADA ===")
-        print("Total de registros:", sum(resultados.values()))
-
-        for nombre, cantidad in resultados.items():
-            print(f"{nombre}: {cantidad}")
-
-    origen.dispose()
+    finally:
+        origen.dispose()
 
 
 if __name__ == "__main__":

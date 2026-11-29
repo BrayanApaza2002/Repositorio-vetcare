@@ -30,3 +30,30 @@ Thumbs.db
 # Respaldos locales
 respaldo*/
 requirements_utf16_respaldo.txt
+
+# Archivos de configuración y secretos
+.env.*
+!.env.example
+
+# Respaldos de bases de datos
+*.sqlite
+*.sqlite3
+*.bak
+*.backup
+
+# Archivos de registro
+*.log
+
+# Archivos temporales
+*.tmp
+*.temp
+
+# Herramientas de pruebas
+.tox/
+.nox/
+
+# Archivos del sistema
+desktop.ini
+
+# Respaldos de scripts locales
+*_respaldo.py
