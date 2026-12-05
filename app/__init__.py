@@ -1,5 +1,6 @@
 
 from flask import Flask
+from flask_migrate import upgrade
 
 from app.config_loader import get_config
 from app.extensions import (
@@ -73,5 +74,10 @@ def create_app():
     app.register_blueprint(vacunas_bp)
     app.register_blueprint(pagos_bp)
     app.register_blueprint(usuarios_bp)
+
+    # Aplicar migraciones automáticamente en producción.
+    if app.config.get("DEBUG") is False:
+        with app.app_context():
+            upgrade()
 
     return app
