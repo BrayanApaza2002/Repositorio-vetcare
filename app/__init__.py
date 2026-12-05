@@ -1,6 +1,7 @@
 
 from flask import Flask
 from flask_migrate import upgrade
+import os
 
 from app.config_loader import get_config
 from app.extensions import (
@@ -34,6 +35,28 @@ def load_user(user_id):
     except (ValueError, TypeError):
         return None
 
+def promover_administrador_inicial():
+    """Promueve la cuenta indicada en ADMIN_EMAIL."""
+
+    email_admin = os.getenv("ADMIN_EMAIL", "").strip().lower()
+
+    if not email_admin:
+        return
+
+    usuario = Usuario.query.filter(
+        db.func.lower(Usuario.email) == email_admin
+    ).first()
+
+    if usuario:
+        usuario.rol = "administrador"
+        usuario.cargo = "Administrador"
+        usuario.activo = True
+
+        db.session.commit()
+
+        print("Cuenta administradora inicial configurada.")
+    else:
+        print("No se encontró la cuenta indicada en ADMIN_EMAIL.")
 
 def create_app():
 
@@ -75,9 +98,10 @@ def create_app():
     app.register_blueprint(pagos_bp)
     app.register_blueprint(usuarios_bp)
 
-    # Aplicar migraciones automáticamente en producción.
+    # Aplicar migraciones y configurar administrador en producción.
     if app.config.get("DEBUG") is False:
         with app.app_context():
             upgrade()
+            promover_administrador_inicial()
 
     return app
